@@ -401,3 +401,11 @@
 - **Decision & justification:** Continue with the student's earlier choice of RTL for individual components.
 - **Concepts explained:** Tests can locate icon buttons by their accessible names.
 - **TODO:** Verify pagination visually in the browser.
+
+## 2026-12-16 — Restoring accessible pagination names
+
+- **Did:** Restored the next button's accessible name and updated the tests to find both controls by name.
+- **Options considered:** Find buttons by their accessible names or by their visible arrow symbols.
+- **Decision & justification:** Accessible names — requested by the student; this follows the existing accessibility approach.
+- **Concepts explained:** `aria-label` determines the accessible name used by a role-based query.
+- **TODO:** Verify pagination visually in the browser.
