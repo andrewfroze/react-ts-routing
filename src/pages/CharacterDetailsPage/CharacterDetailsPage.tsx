@@ -23,7 +23,14 @@ const CharacterDetailsPage = () => {
         className={`${styles.panel} ${phase === 'closing' ? styles.closing : ''}`}
         onAnimationEnd={(event) => {
           if (event.target === event.currentTarget && phase === 'closing') {
-            void navigate({ to: '/' });
+            void navigate({
+              to: '/',
+              search: (previous) => ({
+                ...previous,
+                page: previous.page ?? 1,
+                query: previous.query,
+              }),
+            });
           }
         }}
       >

@@ -1,0 +1,8 @@
+.characterGeneralInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.characterStatus {
+  justify-content: center;
+}

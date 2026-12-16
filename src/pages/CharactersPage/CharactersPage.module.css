@@ -8,6 +8,8 @@
 
 .charactersContainer {
   flex: 1;
+  display: flex;
+  justify-content: center;
   overflow-y: auto;
   min-height: 0;
   overscroll-behavior: contain;

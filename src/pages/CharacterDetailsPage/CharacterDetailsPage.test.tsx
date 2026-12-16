@@ -31,6 +31,7 @@ const character: Character = {
 const detailedCharacter: Character = {
   ...character,
   type: 'Cyborg',
+  gender: 'Male',
   origin: {
     id: '1',
     name: 'Earth',
@@ -58,20 +59,29 @@ it.each([
     initialEntries: ['/character/42'],
     initialIndex: 0,
     finishEntranceFirst: false,
+    expectedSearch: { page: 1 },
   },
   {
     previous: 'a previous character',
     initialEntries: ['/character/7', '/character/42'],
     initialIndex: 1,
     finishEntranceFirst: true,
+    expectedSearch: { page: 1 },
+  },
+  {
+    previous: 'an existing catalog search',
+    initialEntries: ['/character/42?page=2&query=rick'],
+    initialIndex: 0,
+    finishEntranceFirst: true,
+    expectedSearch: { page: 2, query: 'rick' },
   },
 ])(
   'closes details to the catalog with $previous',
-  async ({ initialEntries, initialIndex, finishEntranceFirst }) => {
+  async ({ initialEntries, initialIndex, finishEntranceFirst, expectedSearch }) => {
     vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
     vi.stubGlobal('scrollTo', vi.fn());
     vi.spyOn(charactersApi, 'getCharacters').mockResolvedValue({
-      info: { count: 1, pages: 1, next: null, prev: null },
+      info: { count: 21, pages: 2, next: null, prev: null },
       results: [character],
     });
     vi.spyOn(charactersApi, 'getCharacterById').mockResolvedValue(character);
@@ -99,6 +109,7 @@ it.each([
     finishAnimation(panel);
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+    expect(router.state.location.search).toEqual(expectedSearch);
     expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /character 42/iu })).toBeInTheDocument();
   },
@@ -120,6 +131,9 @@ it('shows character and location details, and collapsible episodes', async () =>
 
   const details = within(await screen.findByRole('complementary'));
   await details.findByRole('heading', { name: 'Character 42', level: 2 });
+  expect(details.getByText('Human - Alive')).toBeInTheDocument();
+  expect(details.getByText('Male')).toBeInTheDocument();
+  expect(details.getByText('♂')).toHaveAttribute('aria-hidden', 'true');
   expect(details.getByText('Type: Cyborg')).toBeInTheDocument();
   const origin = within(details.getByRole('region', { name: 'Origin' }));
   expect(origin.getByText('Name: Earth')).toBeInTheDocument();

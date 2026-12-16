@@ -50,8 +50,8 @@ export interface Character {
 
 export interface CharactersResponse {
   info: {
-    count: number;
-    pages: number;
+    count: number | null;
+    pages: number | null;
     next: number | null;
     prev: number | null;
   };

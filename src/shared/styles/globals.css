@@ -66,3 +66,12 @@ button {
   outline-offset: 4px;
   transition-duration: 0s !important;
 }
+
+.center {
+  justify-content: center;
+}
+
+[role='alert'] {
+  text-align: center;
+  font-size: 1.5rem;
+}

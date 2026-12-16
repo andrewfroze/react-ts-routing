@@ -46,8 +46,8 @@ const graphqlRequest = async <TData, TVariables extends object>(
 };
 
 const GET_CHARACTERS = `
-  query GetCharacters($page: Int!) {
-    characters(page: $page) {
+  query GetCharacters($page: Int!, $name: String!) {
+    characters(page: $page, filter: { name: $name }) {
       info {
         count
         pages
@@ -112,11 +112,15 @@ const GET_CHARACTER_BY_ID = `
 `;
 
 const charactersApi = {
-  getCharacters: async (page = 1): Promise<CharactersResponse> => {
-    const data = await graphqlRequest<{ characters: CharactersResponse }, { page: number }>(
-      GET_CHARACTERS,
-      { page },
-    );
+  getCharacters: async (page = 1, name = '', signal?: AbortSignal): Promise<CharactersResponse> => {
+    const data = await graphqlRequest<
+      { characters: CharactersResponse | null },
+      { page: number; name: string }
+    >(GET_CHARACTERS, { page, name }, signal);
+
+    if (!data.characters) {
+      throw new Error('GraphQL response does not contain characters');
+    }
 
     return data.characters;
   },

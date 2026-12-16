@@ -9,7 +9,11 @@ interface CharacterCatalogCardProps {
 }
 
 const CharacterCatalogCard = ({ character }: CharacterCatalogCardProps) => (
-  <Link to="/character/$id" params={{ id: String(character.id) }}>
+  <Link
+    to="/character/$id"
+    params={{ id: String(character.id) }}
+    search={(previous) => ({ ...previous, page: previous.page ?? 1, query: previous.query })}
+  >
     <article className={styles.catalogCard}>
       <img src={character.image} alt={character.name} />
       <CharacterInfo character={character} />

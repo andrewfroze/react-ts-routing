@@ -4,7 +4,7 @@
 
 - **Did:** Reviewed the current router structure; no implementation code changed.
 - **Options considered:** React Router data mode (`createBrowserRouter`) or declarative mode (`BrowserRouter` + `Routes`), comparing app size, loading/error handling, and testability; reading: `docs/router.md` → Getting Started and data routers.
-- **Decision & justification:** Data mode — “мне важна возможность использовать loader”.
+- **Decision & justification:** Data mode — “the ability to use a loader is important to me”.
 - **Concepts explained:** `createBrowserRouter` defines the route table; the root `Outlet` renders its matched child route.
 - **TODO:** Keep the list visible while rendering details in a nested outlet; add About and 404 routes.
 
@@ -12,7 +12,7 @@
 
 - **Did:** Selected TanStack Router; no implementation code changed.
 - **Options considered:** React Router or TanStack Router, comparing nested route/params/search APIs, data loading, learning cost, and fit with later state/query choices; reading: `docs/router.md` → Getting Started / API Reference.
-- **Decision & justification:** TanStack Router — “TanStack Router сложнее, но склонило наличие кэширования”.
+- **Decision & justification:** TanStack Router — “TanStack Router is more complex, but caching tipped the scales”.
 - **Concepts explained:** The earlier React Router data-mode choice was conditional on using React Router, so it no longer applies.
 - **TODO:** The current router implementation still uses React Router and must be reconciled with this selection before continuing; decide the URL schema for pagination and details.
 
@@ -20,7 +20,7 @@
 
 - **Did:** Chose path parameters for the page and character id, with search in the query string; no implementation code changed.
 - **Options considered:** Page/search in query with character id in the path, or page and character id in path parameters with search in the query; compared direct links, back/forward behavior, and URL clarity; reading: `docs/router.md` → URL values / Hooks and the TanStack Router docs linked from `docs/TASK.md`.
-- **Decision & justification:** “path параметры четче связывают страницу с путем, а поиск - это динамический параметр, поэтому его в query”.
+- **Decision & justification:** “Path parameters link a page more clearly to its path, while search is a dynamic parameter, so it belongs in the query”.
 - **Concepts explained:** Path parameters identify route segments; query parameters represent additional URL state such as search.
 - **TODO:** Choose code-based or file-based TanStack route configuration, then migrate the current React Router imports, routes, loaders, and provider.
 
@@ -28,7 +28,7 @@
 
 - **Did:** Chose TanStack file-based routing; no implementation code changed.
 - **Options considered:** Code-based route tree in a central configuration or file-based routing with generated route tree; compared centralized explicit configuration with convention-based files and route-tree generation; reading: official TanStack Router docs → Routing → Code-Based Routing / File-Based Routing.
-- **Decision & justification:** “file based реккоммендуется в доккументации и удобно, что конфигурация сама собирается”.
+- **Decision & justification:** “File-based routing is recommended in the documentation, and it is convenient that the configuration is assembled automatically”.
 - **Concepts explained:** File-based routing derives the route tree from route files and uses generated route-tree metadata for typed routing.
 - **TODO:** Migrate the current React Router imports, loaders, routes, and provider to TanStack file-based routing; then verify the URL state and nested master-detail behavior.
 
@@ -36,7 +36,7 @@
 
 - **Did:** Chose light and dark themes with a header toggle; no implementation code changed.
 - **Options considered:** A dark cosmic palette or a light science-fiction palette, considering readability and contrast; reading: `docs/TASK.md` and the MDN color contrast guide.
-- **Decision & justification:** Both variants — “темный и светлый режим”.
+- **Decision & justification:** Both variants — “dark and light modes”.
 - **Concepts explained:** Neither palette nor toggle behavior has been implemented yet.
 - **TODO:** Decide initial theme and persistence, then work on the theme in small steps.
 
@@ -44,7 +44,7 @@
 
 - **Did:** Chose the initial theme and persistence behavior; no implementation code changed.
 - **Options considered:** Browser/system preference, light, or dark initially; remember the choice or reset after reload. Reading: MDN `prefers-color-scheme` and `localStorage`.
-- **Decision & justification:** Start with the browser theme and save switches to `localStorage` using a `useLocalStorage` hook — “удобство”.
+- **Decision & justification:** Start with the browser theme and save switches to `localStorage` using a `useLocalStorage` hook — “convenience”.
 - **Concepts explained:** `prefers-color-scheme` exposes a browser color-scheme preference; `localStorage` persists a saved value across reloads.
 - **TODO:** Plan and implement the theme and toggle in small steps, including behavior when storage is unavailable or contains an invalid value.
 
@@ -60,7 +60,7 @@
 
 - **Did:** Connected the student's storage hook to a checkbox in the header; the AI implemented this small requested step.
 - **Options considered:** Light and dark themes with a header toggle; browser preference as the initial value and `localStorage` persistence.
-- **Decision & justification:** Both themes, with browser preference and saved selection — “удобство”.
+- **Decision & justification:** Both themes, with browser preference and saved selection — “convenience”.
 - **Concepts explained:** The checkbox is controlled by React state; its change handler toggles the stored theme.
 - **TODO:** Apply light and dark color palettes to the app and check reload behavior.
 
@@ -76,7 +76,7 @@
 
 - **Did:** Chose CSS variable sets selected by a `data-theme` attribute on the root element; no implementation code changed.
 - **Options considered:** Passing shared state through the common layout or using React Context, considering how many components need the theme and the complexity of passing it; reading: React documentation on sharing state and context.
-- **Decision & justification:** “навесил бы data-theme={theme} на корневой элемент” and use theme-dependent CSS variables — “это проще, потому что не нужен дополнительный код и контекст”.
+- **Decision & justification:** “I would add data-theme={theme} to the root element” and use theme-dependent CSS variables — “it is simpler because no additional code or context is needed”.
 - **Concepts explained:** CSS selectors can select a variable set according to the theme attribute.
 - **TODO:** Connect the header toggle to the root element's theme and define both color palettes.
 
@@ -100,7 +100,7 @@
 
 - **Did:** Chose a card grid and styled the catalog; initially proposed an overlay for character details.
 - **Options considered:** A grid or vertical list for the catalog, and stacked or overlay details on narrow screens, considering readability, visible item count, and mobile usability; reading: MDN CSS Grid and responsive design.
-- **Decision & justification:** Grid and overlay — “панель деталей всегда выезжает поверх каталога, независимо от экрана”.
+- **Decision & justification:** Grid and overlay — “the details panel always slides over the catalog, regardless of screen size”.
 - **Concepts explained:** CSS Grid can arrange cards responsively.
 - **TODO:** Reconcile the overlay with the task's requirement to show details beside the list, then style the catalog in small steps.
 
@@ -108,7 +108,7 @@
 
 - **Did:** Chose details beside the catalog on wide screens and over it on narrow screens.
 - **Options considered:** A side panel on wide screens with a mobile overlay, or an overlay on all screens; compared against the task's requirement to show details beside the list.
-- **Decision & justification:** Side panel on wide screens — “на задание, пришлось отказаться от собственных предпочтений в пользу условия задачи”.
+- **Decision & justification:** Side panel on wide screens — “for the assignment, I had to set aside my own preferences in favor of its requirements”.
 - **Concepts explained:** An always-overlaid panel could be assessed as conflicting with the requirement to show details beside the list.
 - **TODO:** Style the catalog grid, then the responsive details layout.
 
@@ -116,7 +116,7 @@
 
 - **Did:** Made the catalog scroll independently and bounded the details panel, with its own overflow handling.
 - **Options considered:** Scroll the whole page or only the catalog, considering whether the details panel stays in place and retains a bounded size.
-- **Decision & justification:** Catalog scrolling — “детали всегда будут на одном месте, а не расширяться безконтрольно по размеру каталога”.
+- **Decision & justification:** Catalog scrolling — “the details will always stay in one place instead of growing uncontrollably with the catalog”.
 - **Concepts explained:** A scrollable area needs a constrained height; the details panel also needs overflow handling for long content.
 - **TODO:** Verify the layout visually and add the details close control in a later step.
 
@@ -126,7 +126,7 @@
 
 - **Did:** Applied thin, theme-colored scrollbars to the catalog and details.
 - **Options considered:** Standard `scrollbar-width` and `scrollbar-color`, with or without additional WebKit rules; compared browser support, accessibility, and CSS complexity. Reading: MDN CSS scrollbars styling.
-- **Decision & justification:** Standard properties — “простого решения мне достаточно”.
+- **Decision & justification:** Standard properties — “a simple solution is enough for me”.
 - **Concepts explained:** Scrollbar styling depends on browser and operating-system support.
 - **TODO:** Verify appearance in the target browsers; revisit the other requested changes separately.
 
@@ -134,7 +134,7 @@
 
 - **Did:** Added CSS keyframes for the details panel's entrance.
 - **Options considered:** Keyframes on appearance or a state-controlled transition, comparing complexity, behavior when switching characters, and a future closing animation; reading: MDN CSS animations and transitions.
-- **Decision & justification:** Keyframes — “простота”.
+- **Decision & justification:** Keyframes — “simplicity”.
 - **Concepts explained:** Route removal unmounts the panel, so a closing animation needs separate handling; the existing reduced-motion rule shortens animations.
 - **TODO:** Verify the animation visually; consider closing behavior when the close control is implemented.
 
@@ -142,7 +142,7 @@
 
 - **Did:** Added a close button that navigates explicitly to the catalog home route.
 - **Options considered:** Navigate to `/` or return to the previous browser history entry, considering direct links and back/forward navigation; reading: TanStack Router navigation guide.
-- **Decision & justification:** Catalog home — “предыдущим маршрутом браузера может быть другая карточка”.
+- **Decision & justification:** Catalog home — “the previous browser route could be another card”.
 - **Concepts explained:** History back and navigation to a specific route can lead to different destinations.
 - **TODO:** Preserve the selected catalog page and search when those URL states are implemented.
 
@@ -150,7 +150,7 @@
 
 - **Did:** Added a close arrow outside the panel and delayed catalog navigation until its exit animation completes.
 - **Options considered:** Navigate after the animation or immediately while retaining the panel; compared complexity, URL consistency, and reduced-motion behavior. Reading: MDN `animationend` and React conditional rendering.
-- **Decision & justification:** Navigate after the animation — “лучше сменить роут после анимации, чтобы состояние страница соответствовало роуту”.
+- **Decision & justification:** Navigate after the animation — “it is better to change the route after the animation so the page state matches the route”.
 - **Concepts explained:** A route's component must remain mounted until its exit animation completes.
 - **TODO:** Verify the animation visually, including reduced-motion behavior.
 
@@ -158,7 +158,7 @@
 
 - **Did:** Added the locally hosted Creepster font and license, styled headings with theme-aware colors, and increased letter spacing at the student's request.
 - **Options considered:** Creepster, Bangers, or another display font; the application title, all headings, or all text; local hosting or Google Fonts, considering readability, contrast, offline use, and external requests. Reading: Google Fonts.
-- **Decision & justification:** Creepster on headings, hosted locally — “начнем с этого, если что, то поменяем”.
+- **Decision & justification:** Creepster on headings, hosted locally — “let's start with this and change it if necessary”.
 - **Concepts explained:** Locally hosted fonts avoid a visitor request to an external font service.
 - **TODO:** Verify heading readability visually, including fallback for characters not covered by the font.
 
@@ -166,7 +166,7 @@
 
 - **Did:** Added status, species, optional type, last location, and first episode to catalog cards; details remain to be expanded.
 - **Options considered:** Status, gender, type, origin, location, episode information, and ID, considering card density and detail completeness; reading: `src/shared/api/models.ts` and the Rick and Morty API character schema.
-- **Decision & justification:** Cards show status, type when present, location, species, and first-seen episode; details include available fields except ID — “чтобы не перегружать карточку каталога и иметь наиболее полную информацию на деталях”.
+- **Decision & justification:** Cards show status, type when present, location, species, and first-seen episode; details include available fields except ID — “to avoid overloading the catalog card while showing as much information as possible in the details”.
 - **Concepts explained:** The character DTO contains episode URLs, not episode names.
 - **TODO:** Expand the details panel and reconcile partial GraphQL errors with the chosen episode-failure behavior.
 
@@ -174,7 +174,7 @@
 
 - **Did:** Chose the Rick and Morty GraphQL API for characters, locations, and episodes; no implementation code changed.
 - **Options considered:** Individual or batched REST episode requests, or the student's GraphQL proposal, considering request count, loading, failures, and displayed episode information; reading: Rick and Morty API documentation.
-- **Decision & justification:** GraphQL with episode details; hide an unavailable episode field — “чтобы наиболее корректно отобразить информацию для пользователя”.
+- **Decision & justification:** GraphQL with episode details; hide an unavailable episode field — “to present the information as accurately as possible to the user”.
 - **Concepts explained:** GraphQL can request related fields within a character query; GraphQL responses can include both data and errors.
 - **TODO:** Decide the GraphQL transport and error reporting, then plan migration and presentation in small steps.
 
@@ -184,7 +184,7 @@
 
 - **Did:** Chose the built-in `fetch` API for GraphQL; no implementation code changed.
 - **Options considered:** Native `fetch`, a lightweight GraphQL client, or Apollo Client, comparing dependencies, types, error handling, caching, and integration with TanStack Router; reading: GraphQL over HTTP and Apollo Client documentation.
-- **Decision & justification:** `fetch` — “не будем переусложнять, оставим обычный fetch”.
+- **Decision & justification:** `fetch` — “let's not overcomplicate it; we'll keep the regular fetch”.
 - **Concepts explained:** A GraphQL response can contain `errors` even when its HTTP status is 200.
 - **TODO:** Design and verify the catalog query, then migrate the API and presentation incrementally; log episode-loading errors instead of failing silently.
 
@@ -200,7 +200,7 @@
 
 - **Did:** Added all non-ID location fields and residents, character type and creation time, and episode names with codes to the details panel.
 - **Options considered:** Location names only, a summary, or full nested data; episode names, a summary, or all episode fields, considering panel readability and detail completeness.
-- **Decision & justification:** Full locations and episode names/codes — “эпизоды не стал перегружать, по локации лучше иметь больше деталей”.
+- **Decision & justification:** Full locations and episode names/codes — “I didn't want to overload the episodes; it is better to have more details about the location”.
 - **Concepts explained:** Locations contain nested residents, while episodes have additional fields that can be omitted from the display.
 - **TODO:** Verify the details panel visually and revisit partial GraphQL error handling.
 
@@ -210,7 +210,7 @@
 
 - **Did:** Made episodes collapsible and initially closed; tested opening and closing.
 - **Options considered:** Native `details`/`summary` or a button with React state, comparing keyboard operation, initial state, and code size; reading: MDN `details`.
-- **Decision & justification:** Native `details`/`summary`, initially collapsed — “не перегруженная логика”.
+- **Decision & justification:** Native `details`/`summary`, initially collapsed — “uncomplicated logic”.
 - **Concepts explained:** `details` and `summary` provide a native disclosure control.
 - **TODO:** Remove residents and plan the loading state separately.
 
@@ -218,7 +218,7 @@
 
 - **Did:** Removed residents from the panel, GraphQL query, and response types; updated tests.
 - **Options considered:** Hide residents only in the panel or also remove them from the GraphQL query, considering network data and other uses; reading: `src/shared/api/charactersApi.ts`.
-- **Decision & justification:** Remove from the panel and query — “чтобы ускорить загрузку”.
+- **Decision & justification:** Remove from the panel and query — “to speed up loading”.
 - **Concepts explained:** Fields excluded from a GraphQL query are not returned in its response.
 - **TODO:** Plan and implement the loading state separately.
 
@@ -226,7 +226,7 @@
 
 - **Did:** Moved detail fetching into the panel, added a loading indicator and visible error, and aborts obsolete requests.
 - **Options considered:** Route `loader` with `pendingComponent` or fetching and managing loading state in the component, comparing state ownership, animation, closing, and errors; reading: TanStack Router Data Loading.
-- **Decision & justification:** Initially chose `loader` with `pendingComponent`; then chose component-managed fetching — “проще в реализации и исключает повторные анимации”.
+- **Decision & justification:** Initially chose `loader` with `pendingComponent`; then chose component-managed fetching — “it is simpler to implement and prevents repeated animations”.
 - **Concepts explained:** A pending component can be displayed while a route loader runs, but changing from pending to loaded content can remount the panel.
 - **TODO:** Verify visually; on a direct link, the parent catalog loader still runs before the panel can appear.
 
@@ -234,7 +234,7 @@
 
 - **Did:** Completed the started details extraction into content, location, and episode components with separate CSS modules.
 - **Options considered:** Individual CSS modules or one shared content module, comparing duplication and component independence; reading: CSS Modules documentation.
-- **Decision & justification:** Extract suitable components throughout the app, with a separate CSS module for each — “чтобы сделать компоненты и файлы меньше и легче поддерживаемыми”.
+- **Decision & justification:** Extract suitable components throughout the app, with a separate CSS module for each — “to make components and files smaller and easier to maintain”.
 - **Concepts explained:** CSS Modules scope class names to their module.
 - **TODO:** Decide whether further extraction is worthwhile elsewhere in the app.
 
@@ -242,7 +242,7 @@
 
 - **Did:** Extracted card information and its styles into `CharacterInfo`, keeping the card link and presentation unchanged.
 - **Options considered:** Extract the theme switch, separate card information, or stop; compared code size and coupling with additional files.
-- **Decision & justification:** Separate the character card details — “детали можно сделать отдельной секцией, чтобы менять независимо”.
+- **Decision & justification:** Separate the character card details — “the details can be a separate section so they can be changed independently”.
 - **Concepts explained:** Separating a component can isolate changes to its presentation.
 - **TODO:** Verify the card visually.
 
@@ -250,6 +250,154 @@
 
 - **Did:** Positioned the switch on the right while keeping the heading centered.
 - **Options considered:** A centered heading with the switch on the right, or a left-aligned heading with the switch on the right, considering wide and narrow screens; reading: MDN Flexbox.
-- **Decision & justification:** Centered heading and switch on the right — “кажется, что так будет лучше смотреться”.
+- **Decision & justification:** Centered heading and switch on the right — “it seems like this will look better”.
 - **Concepts explained:** The heading and switch can be positioned independently within the header.
 - **TODO:** Verify the layout visually on wide and narrow screens.
+
+**2026-12-16 — Note:** Student requested URL-synced pagination, search, and a reusable loader together; started by revisiting the URL design.
+
+## 2026-12-16 — Revising the catalog URL schema
+
+- **Did:** Changed the planned URL schema; no implementation code changed.
+- **Options considered:** Page and character ID in path parameters with search in query, or page and search in query with the character ID in the path; compared link clarity, bookmarks, and back/forward navigation. Reading: TanStack Router Search Params.
+- **Decision & justification:** Page and `query` in query parameters, character ID in the path — “to separate parameters related to the catalog from those related to character details”.
+- **Concepts explained:** Search parameters can hold catalog state independently of the character path.
+- **TODO:** Define invalid URL handling, then implement pagination, search, and reusable loading in small steps.
+
+## 2026-12-16 — Handling invalid pagination
+
+- **Did:** Added errors for malformed page values and pages outside the search results.
+- **Options considered:** Replace invalid page values with `page=1` or show an error, comparing link behavior and visibility of the problem. Reading: TanStack Router Search Params.
+- **Decision & justification:** Show an error — “more predictable behavior if the page does not exist”.
+- **Concepts explained:** The task requires the current page in the URL, including `page=1` by default.
+- **TODO:** Verify invalid-page messages visually and in E2E.
+
+## 2026-12-16 — Choosing catalog data loading
+
+- **Did:** Connected validated URL page and query values to the catalog loader through `loaderDeps`.
+- **Options considered:** Route loader with `loaderDeps` or component-managed fetching when URL parameters change, considering loading, errors, stale responses, and the details panel. Reading: TanStack Router Data Loading.
+- **Decision & justification:** Route loader with `loaderDeps` — “I want to see how loaderDeps works”.
+- **Concepts explained:** `loaderDeps` identifies search values on which a route loader depends.
+- **TODO:** Add search and pagination controls.
+
+## 2026-12-16 — Choosing search timing
+
+- **Did:** Added search with a 300 ms debounce and page reset.
+- **Options considered:** Apply on each keystroke, after a pause, or on form submission, comparing request volume, responsiveness, and browser history. Reading: TanStack Router Navigation and MDN forms.
+- **Decision & justification:** Apply after a pause — “to avoid too many requests and make the interface pleasant without requiring a submit”.
+- **Concepts explained:** Applying a changed search must reset the page to `1`.
+- **TODO:** Verify search as part of the student-written E2E journey.
+
+## 2026-12-16 — Choosing search delay and history
+
+- **Did:** Applied the selected debounce and replaced the current history entry when search changes.
+- **Options considered:** A short debounce interval and either pushing or replacing applied searches in browser history, comparing back-button precision and history size.
+- **Decision & justification:** Wait 300 ms and replace the current history entry — “history is not needed” and “I don't want to overcomplicate it”.
+- **Concepts explained:** Replacing an entry does not add another search step to browser history.
+- **TODO:** Verify search timing and navigation visually.
+
+## 2026-12-16 — Handling empty search results
+
+- **Did:** Added a no-results message for an empty first page.
+- **Options considered:** Show a no-results message or an error, comparing how each describes the outcome of a valid search.
+- **Decision & justification:** Show “Nothing found” — “user-friendly”.
+- **Concepts explained:** A successful search with no matches is distinct from an invalid page.
+- **TODO:** Verify the empty state through the search control.
+
+## 2026-12-16 — Choosing where to filter characters
+
+- **Did:** Added page and name parameters to the API request, with nullable pagination totals for empty results.
+- **Options considered:** Filter in the API or download all characters and filter locally, comparing transfer size, requests, and server pagination. Reading: Rick and Morty API GraphQL documentation.
+- **Decision & justification:** Filter in the API — “loading everything initially could take a very long time and is unnecessary”.
+- **Concepts explained:** The GraphQL character query supports a name filter.
+- **TODO:** Verify API-backed filtering in E2E.
+
+## 2026-12-16 — Keeping catalog and details independent
+
+- **Did:** Chose how catalog navigation interacts with details; no implementation code changed.
+- **Options considered:** Keep details open or close them when page/search changes, and preserve or reset catalog parameters on opening/closing details, comparing continuity and URL consistency.
+- **Decision & justification:** Keep details open and preserve page/search — “I want the catalog and details sections to remain independent of each other”.
+- **Concepts explained:** Catalog search parameters and the selected character path can coexist in one URL.
+- **TODO:** Preserve catalog parameters across detail navigation and retain the details panel during catalog updates.
+
+## 2026-12-16 — Choosing catalog loading boundaries
+
+- **Did:** Deferred catalog data and added a catalog-local loading indicator and error boundary while keeping details visible.
+- **Options considered:** Await data in the parent route loader or return a deferred promise and use `Await` inside the catalog, comparing detail-panel continuity, URL timing, and error handling. Reading: TanStack Router Deferred Data Loading.
+- **Decision & justification:** Deferred promise with `Await` inside the catalog — “this makes the loading state easier to handle”.
+- **Concepts explained:** `Await` can suspend part of a page rather than the entire route.
+- **TODO:** Verify loading visually during page and search changes.
+
+## 2026-12-16 — Adding the default page to the URL
+
+- **Did:** Added a redirect for missing `page` and preserved catalog parameters when opening or closing details.
+- **Options considered:** Redirect before rendering or replace the URL after the first render, comparing transient URL state, history, and preservation of details. Reading: TanStack Router Navigation.
+- **Decision & justification:** Redirect before rendering — “it is simpler to change the route immediately and keep the logic in one place”.
+- **Concepts explained:** A default in validated state alone does not necessarily put the page number in the address bar.
+- **TODO:** Verify redirects and navigation in E2E.
+
+## 2026-12-16 — Choosing pagination controls
+
+- **Did:** Added numbered page controls and previous/next buttons synchronized with the URL.
+- **Options considered:** Previous/next with the current page, page numbers, or both, comparing compactness with direct navigation.
+- **Decision & justification:** Page numbers and previous/next — “this is convenient to use”.
+- **Concepts explained:** Numbered controls allow direct navigation to a page.
+- **TODO:** Verify pagination visually and in the student-written E2E scenario.
+
+## 2026-12-16 — Choosing the page-number window
+
+- **Did:** Implemented a five-page window with first/last pages and ellipses; tested range boundaries.
+- **Options considered:** Show every page number or a window around the current page with first/last and ellipses, comparing direct access and narrow-screen space.
+- **Decision & justification:** A five-page window with first and last pages — “to keep it symmetrical and allow skipping a page when paginating”.
+- **Concepts explained:** Ellipses indicate omitted page numbers.
+- **TODO:** Verify the window visually on narrow screens.
+
+## 2026-12-16 — Choosing search test levels
+
+- **Did:** Added focused RTL tests for search timing, URL updates, and history behavior.
+- **Options considered:** Vitest/RTL with mocked API, Playwright, or both, comparing timer verification, test speed, and realistic interaction. Reading: `docs/README.md` → Vitest, RTL, and Playwright.
+- **Decision & justification:** Both levels — “individual components are better tested with RTL, while Playwright can cover a complete E2E scenario”.
+- **Concepts explained:** Component tests and E2E tests exercise different layers.
+- **TODO:** Add focused RTL tests and plan the student-written E2E scenario.
+
+## 2026-12-16 — Choosing a reusable loading indicator
+
+- **Did:** Extracted the existing character loading indicator into a shared component.
+- **Options considered:** A shared component with contextual text or separate indicators, comparing CSS duplication and independent styling. Reading: React — Your First Component.
+- **Decision & justification:** Shared component — “to avoid duplicating code”.
+- **Concepts explained:** A component can reuse the animation while accepting different loading text.
+- **TODO:** Use the shared indicator for catalog loading.
+
+## 2026-12-16 — Sharing character status and gender
+
+- **Did:** Extracted a shared species, status, and gender display for catalog cards and details; verified with focused tests and a build.
+- **Options considered:** Unicode symbols or inline SVG, considering device rendering, code size, and accessibility; distinct icons or text for other gender values. Reading: MDN SVG accessibility.
+- **Decision & justification:** Unicode symbols and text for male and female; text without an icon for other values — “to make it visually clearer”.
+- **Concepts explained:** A decorative icon can be hidden from screen readers when its meaning is also present in text.
+- **TODO:** Check the display visually in the browser.
+
+**2026-12-16 — Note:** Translated the student's Russian decision statements into English at their request.
+
+## 2026-12-16 — Retrying catalog requests
+
+- **Did:** Added an immediate catalog retry using route invalidation, preserving the URL and open details.
+- **Options considered:** Allow an immediate manual retry or require a pause, considering convenience and request frequency. Reading: TanStack Router data-loading guide.
+- **Decision & justification:** Allow an immediate retry — the student does not know the API limit or whether a delay would help.
+- **Concepts explained:** `Failed to fetch` alone does not establish that the API rate limit was exceeded.
+- **TODO:** Check retry behavior visually against the API.
+
+## 2026-12-16 — Unifying button hover styles
+
+- **Did:** Applied a shared hover style to enabled buttons and removed the separate close-button hover.
+- **Options considered:** Fix the global rule or add hover rules in individual components, considering effects on other buttons and their states. Reading: MDN CSS specificity.
+- **Decision & justification:** Fix the global rule for all affected buttons — “I want a common behavior for all buttons”.
+- **Concepts explained:** When selectors have equal specificity, the later matching rule wins.
+- **TODO:** Verify hover visually in both themes.
+
+## 2026-12-16 — Updating pagination tests
+
+- **Did:** Updated pagination tests for the student's accessible button names and checked that the current page is disabled.
+- **Options considered:** The previously chosen RTL component tests and E2E tests; the student requested fixing the existing tests.
+- **Decision & justification:** Continue with the student's earlier choice of RTL for individual components.
+- **Concepts explained:** Tests can locate icon buttons by their accessible names.
+- **TODO:** Verify pagination visually in the browser.

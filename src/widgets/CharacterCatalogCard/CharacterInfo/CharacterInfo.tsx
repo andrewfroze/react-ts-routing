@@ -1,23 +1,19 @@
 import type { CharacterCard } from '@/shared/api';
+import CharacterStatus from '@/shared/ui/CharacterStatus/CharacterStatus';
 
 import styles from './CharacterInfo.module.css';
 
 const CharacterInfo = ({ character }: { character: CharacterCard }) => {
-  const statusClass =
-    character.status === 'Alive'
-      ? styles.alive
-      : character.status === 'Dead'
-        ? styles.dead
-        : styles.unknown;
   const firstEpisode = character.episode[0];
 
   return (
     <div className={styles.characterInfo}>
       <h3>{character.name}</h3>
-      <p className={styles.status}>
-        <span className={`${styles.statusIndicator} ${statusClass}`} aria-hidden="true" />
-        {character.species} - {character.status}
-      </p>
+      <CharacterStatus
+        species={character.species}
+        status={character.status}
+        gender={character.gender}
+      />
       {character.type && <p>Type: {character.type}</p>}
       <div>
         <p className={styles.label}>Last known location:</p>

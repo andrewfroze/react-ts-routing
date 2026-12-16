@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import charactersApi from '@/shared/api/charactersApi';
 import type { Character } from '@/shared/api/models';
+import CharacterStatus from '@/shared/ui/CharacterStatus/CharacterStatus';
+import Loader from '@/shared/ui/Loader';
 import EpisodesSection from './EpisodesSection/EpisodesSection';
 import LocationSection from './LocationSection/LocationSection';
 
-import styles from './CharacterDetailsContent.module.css';
+import styles from './CharactersDetailsContent.module.css';
 
 type CharacterState =
   | { status: 'loading' }
@@ -18,7 +20,9 @@ const CharacterDetailsContent = ({ id }: { id: string }) => {
     const controller = new AbortController();
     charactersApi.getCharacterById(id, controller.signal).then(
       (character) => {
-        if (!controller.signal.aborted) setState({ status: 'loaded', character });
+        if (!controller.signal.aborted) {
+          setState({ status: 'loaded', character });
+        }
       },
       (error: unknown) => {
         if (controller.signal.aborted) return;
@@ -30,12 +34,7 @@ const CharacterDetailsContent = ({ id }: { id: string }) => {
   }, [id]);
 
   if (state.status === 'loading') {
-    return (
-      <output className={styles.loading}>
-        <span className={styles.spinner} aria-hidden="true" />
-        Loading character...
-      </output>
-    );
+    return <Loader message="Loading character..." />;
   }
   if (state.status === 'error') {
     return <p role="alert">Failed to load character details.</p>;
@@ -46,10 +45,15 @@ const CharacterDetailsContent = ({ id }: { id: string }) => {
     <>
       <h2>{character.name}</h2>
       <img src={character.image} alt={character.name} />
-      <p>Status: {character.status}</p>
-      <p>Species: {character.species}</p>
-      {character.type && <p>Type: {character.type}</p>}
-      <p>Gender: {character.gender}</p>
+      <section className={styles.characterGeneralInfo}>
+        <CharacterStatus
+          species={character.species}
+          status={character.status}
+          gender={character.gender}
+          className={styles.characterStatus}
+        />
+        {character.type && <p>Type: {character.type}</p>}
+      </section>
       <LocationSection title="Origin" value={character.origin} />
       <LocationSection title="Last known location" value={character.location} />
       <EpisodesSection episodes={character.episode} />
