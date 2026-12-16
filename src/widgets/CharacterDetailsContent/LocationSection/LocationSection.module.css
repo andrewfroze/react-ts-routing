@@ -1,0 +1,9 @@
+.section {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.section h3,
+.section p {
+  margin: 0 0 8px;
+}

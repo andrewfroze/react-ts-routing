@@ -1,0 +1,41 @@
+.characterInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.characterInfo h3,
+.characterInfo p {
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusIndicator {
+  flex: 0 0 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.alive {
+  background-color: #228b22;
+}
+
+.dead {
+  background-color: #d12f2f;
+}
+
+.unknown {
+  background-color: #808080;
+}
+
+.label {
+  font-weight: 600;
+}

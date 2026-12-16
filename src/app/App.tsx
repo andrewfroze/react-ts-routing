@@ -1,3 +1,7 @@
+import { Outlet } from 'react-router-dom';
+import { ThemeProvider } from '@/features/theme/ThemeProvider';
+import Header from '@/shared/ui/Header/Header';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +10,13 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ThemeProvider>
+      <Header />
+      <Outlet />
+    </ThemeProvider>
   );
 }
+
+export default App;

@@ -1,0 +1,68 @@
+@font-face {
+  font-family: 'Creepster';
+  src: url('./fonts/Creepster-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  transition:
+    background-color var(--transition-duration),
+    color var(--transition-duration),
+    border-color var(--transition-duration);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  overflow-y: auto;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-heading);
+  font-family: 'Creepster', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  -webkit-text-stroke: 2px var(--color-heading-outline);
+  paint-order: stroke fill;
+}
+
+#root {
+  width: 100%;
+}
+
+[data-theme] {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+[data-theme] > main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+main {
+  position: relative;
+  padding: 10px 0 10px 10px;
+}
+
+input,
+label,
+button {
+  transition-duration: var(--transition-duration);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--color-focus);
+  outline-offset: 4px;
+  transition-duration: 0s !important;
+}

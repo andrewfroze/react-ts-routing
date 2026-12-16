@@ -1,0 +1,85 @@
+.characterDetails {
+  flex: 0 0 min(28rem, 40%);
+  min-width: 0;
+  height: 100%;
+  animation: slide-in var(--transition-duration) ease-out;
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+  background-color: var(--color-surface);
+}
+
+.closing {
+  animation: slide-out var(--transition-duration) ease-in forwards;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-surface);
+  z-index: 10;
+  border-left: 5px solid var(--color-border);
+  border-top: 5px solid var(--color-border);
+  border-bottom: 5px solid var(--color-border);
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 100%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+  color: inherit;
+  background-color: var(--color-surface);
+  z-index: 1;
+
+  &:hover {
+    background-color: var(--color-border);
+    color: var(--color-surface);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(100% + 48px));
+  }
+}
+
+@media (max-width: 700px) {
+  .characterDetails {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 1;
+    width: min(28rem, calc(100% - 48px));
+  }
+}
