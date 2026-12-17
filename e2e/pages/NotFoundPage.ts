@@ -8,7 +8,7 @@ class NotFoundPage {
   private homeLink = () => this.page.getByRole('link', { name: /home/iu });
 
   public async open() {
-    await this.page.goto(this.unknownRoute);
+    await this.page.goto(`/react-ts-routing/routing${this.unknownRoute}`);
   }
 
   public async clickHome() {
@@ -20,7 +20,7 @@ class NotFoundPage {
   }
 
   public urlIsCorrect() {
-    expect(this.page.url()).toMatch(this.unknownRoute);
+    expect(this.page.url()).toMatch(`/react-ts-routing/routing${this.unknownRoute}`);
   }
 }
 
