@@ -10,6 +10,7 @@ declare module '@tanstack/react-router' {
 
 const Router = createRouter({
   routeTree,
+  basepath: import.meta.env.BASE_URL || '/',
 });
 
 export default Router;
