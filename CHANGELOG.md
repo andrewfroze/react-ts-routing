@@ -402,6 +402,72 @@
 - **Concepts explained:** Tests can locate icon buttons by their accessible names.
 - **TODO:** Verify pagination visually in the browser.
 
+## 2026-12-17 — Choosing module exports
+
+- **Did:** Chose the public-export approach for the first module, `CharacterCatalogCard`.
+- **Options considered:** Export only externally used components or both card variants; named exports or a default for a single public export. Reading: TypeScript modules and re-exports.
+- **Decision & justification:** Export only the external API, default for one export and named for several — “to shorten imports and expose only external interfaces from modules”.
+- **Concepts explained:** A module entry point defines which internals its consumers can import.
+- **TODO:** Resolve which card component the catalog should use, then update the first module.
+
+## 2026-12-17 — Selecting card exports
+
+- **Did:** Exported both card variants, updated their consumers, and verified catalog navigation with tests.
+- **Options considered:** Use the linked card in the catalog and export both variants, or retain the plain card and export only it.
+- **Decision & justification:** Export both and use the linked card in the catalog — “catalog cards should have a link, while on the author page I want to use the same card without a link”.
+- **Concepts explained:** A module's public API can expose both a reusable presentation component and its navigation wrapper.
+- **TODO:** Check formatting when Oxfmt can run; its native binding was blocked by the application control policy.
+
+## 2026-12-17 — Designing About links
+
+- **Did:** Chose the links section's appearance and destinations.
+- **Options considered:** A list of links or separate linked cards, comparing readability, keyboard accessibility, and placement alongside the author card. Reading: MDN anchor element.
+- **Decision & justification:** A footer-like section with two icon links — “minimalistic and suits the overall appearance”.
+- **Concepts explained:** Icon-only links need accessible names that describe their destinations; anchors use `href` for navigation and `aria-label` for an accessible name.
+- **TODO:** Create `ContactLinks` with the student's labels, style it, and connect it to the About page.
+
+## 2026-12-17 — Naming contact links
+
+- **Did:** Sketched the `ContactLinks` wrapper and accessible link names.
+- **Options considered:** Links identified by icon alone or by accessible labels. Reading: MDN anchor element.
+- **Decision & justification:** `ContactLinks` with “Author's github” and “React course” as accessible names; follows the student's chosen icon-only footer design.
+- **Concepts explained:** An icon-only anchor needs an accessible name independent of the icon.
+- **TODO:** Add markup and styling.
+
+## 2026-12-17 — Filling contact link data
+
+- **Did:** Filled link destinations, accessible names, and transparent GitHub and React SVG URLs in the existing scaffold.
+- **Options considered:** Linked logo images or locally stored assets; the student asked for image links and chose GitHub and React logos.
+- **Decision & justification:** Remote image links — requested for the two icon links; the student's design goal is a minimal footer.
+- **Concepts explained:** External images require a network connection; a link's image can supply its accessible name.
+- **TODO:** Connect and style the widget separately; verify icon contrast in both themes.
+
+## 2026-12-17 — Adapting the GitHub icon to dark mode
+
+- **Did:** Applied a dark-theme CSS filter to the GitHub icon without changing the React icon.
+- **Options considered:** Switch image URLs with the application theme or apply a CSS filter only to the GitHub icon, comparing network dependency, color control, and effects on other icons. Reading: MDN CSS filter.
+- **Decision & justification:** CSS filter for the GitHub icon — “no second image is needed”.
+- **Concepts explained:** A CSS filter can change an image's appearance without changing its source.
+- **TODO:** Verify visually in both themes; Oxfmt remains blocked by the application control policy.
+
+## 2026-12-17 — Extracting debounce behavior
+
+- **Did:** Extracted a debounced callback hook, preserved URL synchronization, and restored the search field's accessible name for existing tests.
+- **Options considered:** A debounced value or a debounced callback with cancellation, comparing timer ownership, history navigation, and cleanup. Reading: React custom hooks and effect cleanup.
+- **Decision & justification:** A debounced callback with cancellation — “the hook will only return ways to interact, and the element will decide how to use them”.
+- **Concepts explained:** Timer cleanup prevents a delayed callback from firing after unmount.
+- **TODO:** Verify search visually; Oxfmt remains blocked by the application control policy.
+
+## 2026-12-17 — Extracting the theme toggle
+
+- **Did:** Extracted `ThemeToggle` into shared UI with its styles and retained its placement in the header.
+- **Options considered:** Read `useTheme` inside the toggle or pass state and a handler through props, comparing context coupling, reuse, and testing. Reading: React context and props.
+- **Decision & justification:** Use `useTheme` inside the toggle — “to avoid passing props unnecessarily”.
+- **Concepts explained:** A context consumer can access state without intermediate prop forwarding.
+- **TODO:** Verify the header layout visually; focused theme tests and the build pass.
+
+**2026-12-17 — Note:** The student requested a project-wide barrel-export refactor in one step; continued with a module-by-module plan.
+
 ## 2026-12-16 — Restoring accessible pagination names
 
 - **Did:** Restored the next button's accessible name and updated the tests to find both controls by name.
@@ -409,3 +475,11 @@
 - **Decision & justification:** Accessible names — requested by the student; this follows the existing accessibility approach.
 - **Concepts explained:** `aria-label` determines the accessible name used by a role-based query.
 - **TODO:** Verify pagination visually in the browser.
+
+## 2026-12-17 — Updating tests for the revised UI
+
+- **Did:** Updated the search control query to use its `searchbox` role, started the catalog-card test at an explicit page URL, mounted the header test with the active TanStack Router, and removed the starter smoke test for the unused placeholder `App`.
+- **Options considered:** Continue the existing RTL strategy for UI behavior or move these checks to E2E; considered the test scope and the placeholder component's mismatch with the active router. Reading: `docs/README.md` → Vitest, RTL, and Playwright.
+- **Decision & justification:** Continue with RTL for component behavior, consistent with the previously chosen testing strategy.
+- **Concepts explained:** Role-based queries reflect an input's semantic type; TanStack Router links require a router provider; an explicit page URL keeps a card test focused on the catalog rather than the default-page redirect.
+- **TODO:** None; all 42 unit tests pass, and lint, targeted formatting, and build checks pass.

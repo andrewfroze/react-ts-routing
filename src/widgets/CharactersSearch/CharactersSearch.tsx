@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import useDebounced from '@/features/hooks/useDebounced';
 import { Route } from '@/routes/_catalog';
 
 import styles from './CharactersSearch.module.css';
@@ -10,10 +11,22 @@ const CharactersSearch = () => {
   const { query } = Route.useSearch();
   const navigate = useNavigate();
   const [value, setValue] = useState(query ?? '');
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const submittedQuery = useRef<string | null>(null);
   const currentQuery = useRef(query ?? '');
-
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const { run: scheduleSearch, cancel: cancelSearch } = useDebounced((nextValue: string) => {
+    if (nextValue === currentQuery.current && submittedQuery.current === null) return;
+    submittedQuery.current = nextValue;
+    void navigate({
+      to: '.',
+      search: (previous) => ({
+        ...previous,
+        page: 1,
+        query: nextValue === '' ? undefined : nextValue,
+      }),
+      replace: true,
+    });
+  }, SEARCH_DELAY_MS);
   useEffect(() => {
     const urlQuery = query ?? '';
     currentQuery.current = urlQuery;
@@ -22,35 +35,23 @@ const CharactersSearch = () => {
       return;
     }
     submittedQuery.current = null;
-    clearTimeout(timeout.current ?? undefined);
+    cancelSearch();
     setValue(urlQuery);
-  }, [query]);
-
-  useEffect(() => () => clearTimeout(timeout.current ?? undefined), []);
-
+  }, [query, cancelSearch]);
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
   return (
     <label className={styles.search}>
-      <span>Search characters</span>
       <input
+        ref={inputRef}
+        placeholder="Start typing..."
         type="search"
+        aria-label="Search characters"
         value={value}
         onChange={(event) => {
-          const nextValue = event.currentTarget.value;
-          setValue(nextValue);
-          clearTimeout(timeout.current ?? undefined);
-          timeout.current = setTimeout(() => {
-            if (nextValue === currentQuery.current && submittedQuery.current === null) return;
-            submittedQuery.current = nextValue;
-            void navigate({
-              to: '.',
-              search: (previous) => ({
-                ...previous,
-                page: 1,
-                query: nextValue === '' ? undefined : nextValue,
-              }),
-              replace: true,
-            });
-          }, SEARCH_DELAY_MS);
+          setValue(event.currentTarget.value);
+          scheduleSearch(event.currentTarget.value);
         }}
       />
     </label>

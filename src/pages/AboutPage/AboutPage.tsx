@@ -1,5 +1,13 @@
+import AuthorCard from '@/widgets/AuthorCard';
+import ContactLinks from '@/widgets/ContactLinks';
+
 const AboutPage = () => {
-  return <div>About Page</div>;
+  return (
+    <>
+      <AuthorCard />
+      <ContactLinks />
+    </>
+  );
 };
 
 export default AboutPage;

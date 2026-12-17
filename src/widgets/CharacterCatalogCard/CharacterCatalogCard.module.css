@@ -1,18 +1,23 @@
-.catalogCard {
-  display: flex;
-  height: 100%;
-  overflow: hidden;
-  border: 2px solid var(--color-border);
+.catalogCardLink {
   border-radius: 12px;
-  background-color: var(--color-surface);
   box-shadow: var(--box-shadow);
   transition:
     box-shadow var(--transition-duration),
     transform var(--transition-duration);
 }
 
-.catalogCard:hover {
-  box-shadow: 0 0 0 3px var(--color-border);
+.catalogCard {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.catalogCardLink:hover {
   transform: translateY(-10px);
 }
 

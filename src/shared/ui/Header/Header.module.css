@@ -3,60 +3,18 @@
   grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr);
   align-items: center;
   padding-inline: 16px;
+  padding-top: 8px;
 }
 
-.header h1 {
+.header .headerTitle {
   grid-column: 2;
   text-align: center;
 }
 
-.themeControl {
-  display: inline-flex;
-  align-items: center;
+.controls {
+  display: flex;
   gap: 8px;
+  align-items: center;
   grid-column: 3;
   justify-self: end;
-}
-
-.themeSwitch {
-  appearance: none;
-  display: grid;
-  place-content: center;
-  width: 44px;
-  height: 24px;
-  margin: 0;
-  border: 2px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  cursor: pointer;
-}
-
-.themeSwitch::before {
-  content: '';
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #34474c;
-  transform: translateX(-10px);
-  transition: transform var(--transition-duration);
-}
-
-.themeSwitch:checked {
-  border-color: var(--color-border);
-  background: var(--color-surface);
-}
-
-.themeSwitch:checked::before {
-  background: #fff;
-  transform: translateX(10px);
-}
-
-@media (forced-colors: active) {
-  .themeSwitch {
-    appearance: auto;
-  }
-
-  .themeSwitch::before {
-    content: none;
-  }
 }

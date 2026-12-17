@@ -41,7 +41,7 @@ it('shows character information and omits empty optional fields', async () => {
   });
   const router = createRouter({
     routeTree,
-    history: createMemoryHistory({ initialEntries: ['/'] }),
+    history: createMemoryHistory({ initialEntries: ['/?page=1'] }),
   });
   render(<RouterProvider router={router} />);
 

@@ -1,4 +1,4 @@
-import CharacterCatalogCard from '@/widgets/CharacterCatalogCard/CharacterCatalogCard';
+import { CharacterCatalogCardLink } from '@/widgets/CharacterCatalogCard';
 import { type CharacterCard } from '@/shared/api';
 
 import styles from './charactersCatalog.module.css';
@@ -11,7 +11,7 @@ const CharactersCatalog = ({ characters }: CharactersCatalogProps) => {
   return (
     <section className={styles.catalog}>
       {characters.map((character: CharacterCard) => (
-        <CharacterCatalogCard key={character.id} character={character} />
+        <CharacterCatalogCardLink key={character.id} character={character} />
       ))}
     </section>
   );

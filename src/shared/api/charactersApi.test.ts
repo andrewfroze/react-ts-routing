@@ -19,7 +19,9 @@ it('sends the requested page and name filter and preserves empty results', async
   );
 
   const options = fetchMock.mock.calls[0]?.[1];
-  if (typeof options?.body !== 'string') throw new Error('Missing GraphQL request body');
+  if (typeof options?.body !== 'string') {
+    throw new TypeError('Missing GraphQL request body');
+  }
   const body: { query: string; variables: { page: number; name: string } } = JSON.parse(
     options.body,
   );

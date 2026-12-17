@@ -1,0 +1,27 @@
+.contactLinks {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-top: 2px solid var(--color-border);
+  width: 100%;
+}
+
+.contactLink {
+  display: inline-block;
+}
+
+.contactLinkContainer {
+  display: inline-block;
+  padding: 10px;
+}
+
+.contactLinkImage {
+  height: 50px;
+  width: 50px;
+}
+
+:global([data-theme='dark']) .githubImage {
+  filter: invert(1);
+}

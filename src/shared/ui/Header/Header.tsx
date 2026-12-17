@@ -1,25 +1,19 @@
-import { useTheme } from '@/features/theme/ThemeContext';
+import ThemeToggle from '@/shared/ui/ThemeToggle';
 import styles from './Header.module.css';
+import { Link } from '@tanstack/react-router';
 
 const Header = () => {
-  const { theme, setTheme } = useTheme();
-
   return (
     <header className={styles.header}>
-      <h1>Rick & Morty</h1>
-      <label className={styles.themeControl} aria-label="Dark theme">
-        <input
-          className={styles.themeSwitch}
-          type="checkbox"
-          role="switch"
-          aria-label="Dark theme"
-          checked={theme === 'dark'}
-          aria-checked={theme === 'dark'}
-          onChange={() =>
-            setTheme((previousTheme) => (previousTheme === 'dark' ? 'light' : 'dark'))
-          }
-        />
-      </label>
+      <Link className={styles.headerTitle} to="/$">
+        <h1>Rick & Morty</h1>
+      </Link>
+      <div className={styles.controls}>
+        <Link to="/about">
+          <h2>About</h2>
+        </Link>
+        <ThemeToggle />
+      </div>
     </header>
   );
 };
