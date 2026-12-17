@@ -1,0 +1,1 @@
+import{l as e}from"./index-DE8jTTq_.js";var t=e(),n=({error:e})=>(0,t.jsx)(`p`,{role:`alert`,children:e instanceof Error?e.message:`Invalid catalog URL.`});export{n as errorComponent};
