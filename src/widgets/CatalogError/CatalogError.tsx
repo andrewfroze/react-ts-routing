@@ -21,9 +21,9 @@ const CatalogError = ({ error }: { error: unknown }) => {
 
   return (
     <div className={styles.error}>
-      <p role="alert">
+      <h2 role="alert">
         Failed to load catalog: {error instanceof Error ? error.message : 'Unknown error.'}
-      </p>
+      </h2>
       <button type="button" onClick={() => void retry()} disabled={retrying}>
         Retry
       </button>

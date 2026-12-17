@@ -35,7 +35,7 @@ const CharactersPage = () => {
                 {data.results.length > 0 ? (
                   <CharactersCatalog characters={data.results} />
                 ) : (
-                  <p>No characters found.</p>
+                  <h2 className={styles.emptySearch}>No characters found.</h2>
                 )}
               </div>
               {data.info.pages !== null && data.info.pages > 0 && (

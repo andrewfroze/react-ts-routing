@@ -42,7 +42,10 @@ const CharacterDetailsContent = ({ id }: { id: string }) => {
 
   const { character } = state;
   return (
-    <>
+    <section
+      className={styles.characterDetailsContent}
+      aria-label={`Character details for ${character.name}`}
+    >
       <h2>{character.name}</h2>
       <img src={character.image} alt={character.name} />
       <section className={styles.characterGeneralInfo}>
@@ -57,7 +60,7 @@ const CharacterDetailsContent = ({ id }: { id: string }) => {
       <LocationSection title="Origin" value={character.origin} />
       <LocationSection title="Last known location" value={character.location} />
       <EpisodesSection episodes={character.episode} />
-    </>
+    </section>
   );
 };
 

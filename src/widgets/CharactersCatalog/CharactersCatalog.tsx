@@ -9,7 +9,7 @@ interface CharactersCatalogProps {
 
 const CharactersCatalog = ({ characters }: CharactersCatalogProps) => {
   return (
-    <section className={styles.catalog}>
+    <section className={styles.catalog} aria-label="Character catalog">
       {characters.map((character: CharacterCard) => (
         <CharacterCatalogCardLink key={character.id} character={character} />
       ))}

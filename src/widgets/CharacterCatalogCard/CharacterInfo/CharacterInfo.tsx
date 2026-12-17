@@ -8,12 +8,14 @@ const CharacterInfo = ({ character }: { character: CharacterCard }) => {
 
   return (
     <div className={styles.characterInfo}>
-      <h3>{character.name}</h3>
-      <CharacterStatus
-        species={character.species}
-        status={character.status}
-        gender={character.gender}
-      />
+      <h3 aria-label="character name">{character.name}</h3>
+      <section className={styles.characterGeneralInfo}>
+        <CharacterStatus
+          species={character.species}
+          status={character.status}
+          gender={character.gender}
+        />
+      </section>
       {character.type && <p>Type: {character.type}</p>}
       <div>
         <p className={styles.label}>Last known location:</p>

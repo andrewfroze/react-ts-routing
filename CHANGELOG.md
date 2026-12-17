@@ -491,3 +491,37 @@
 - **Decision & justification:** Compare filesystems — “I currently run in a Linux environment”.
 - **Concepts explained:** Linux processes can access files on a mounted Windows filesystem; Testing Library's async query timeout is separate from Vitest startup time.
 - **TODO:** Decide whether to use the Linux filesystem for development and verify repeated runs there.
+
+## 2026-12-17 — Choosing E2E network strategy and spec structure
+
+- **Did:** Reviewed the existing Playwright setup (`playwright.config.ts` builds and previews the app on port 4173; only a smoke spec exists). No E2E code written yet.
+- **Options considered:** Mocked network (`page.route`) or the real API; inline selectors, page-object, or helpers. Criteria: determinism, speed, coverage realism, maintenance cost. Reading: `docs/README.md` → Playwright (Mock APIs, Locators, Page object models).
+- **Decision & justification:** Mocked network with a page-object — “мок сделает тест более предсказуемым и независящим от api, который мы не контролируем; page-object упрощает дальнейшую поддержку и возможность расширения покрытия”.
+- **Concepts explained:** Web-first assertions and auto-waiting; role-based locators; the production build as the E2E target.
+- **TODO:** Student writes specs for pagination, open/close details, search, and 404; fix the outdated smoke spec heading.
+
+## 2026-12-17 — Dropping the page-object for E2E
+
+- **Did:** Revised the E2E structure decision; no code written yet.
+- **Options considered:** Keep the page-object, inline locators, or plain helper functions. Criteria: duplication of locators across four scenarios, ease of changing a selector, and the class-component penalty concern. Clarified that the penalty applies to React class components, not to test-support classes.
+- **Decision & justification:** Drop the page-object — the student is concerned about the “Class components: -50 each” penalty. Mocked network is unchanged. Use helper functions in `e2e/helpers/` instead of inline locators — “можно переиспользовать код”.
+- **Concepts explained:** The class-component rule concerns React components; a page-object is not one.
+- **TODO:** Student writes the helpers (network mock, open character, search) and the four specs.
+
+## 2026-12-17 — Returning to page-objects with a three-layer structure
+
+- **Did:** Discussed how the existing helpers (`navigation.ts`, `UrlValidation.ts`, `mockApi.ts`) map onto layers; no code written by the assistant.
+- **Options considered:** Keep helper functions or use page-objects layered as components → pages → services (actions, validations), with the network mock kept separate. Criteria: maintenance when the UI changes, ease of extending coverage, layer responsibilities (components own locators, pages compose them, services hold actions and `expect`s). Reading: Playwright → Page object models.
+- **Decision & justification:** Three-layer page-objects — “проще поддерживать при изменении приложения и при расширении покрытия и приложения”. The student also noted they received permission to use page objects.
+- **Concepts explained:** Layer boundaries and one-way dependencies (service → page → component); the class-component penalty applies to React components, not test support classes.
+- **TODO:** Student writes the components, pages and services, then migrates the existing helpers and the smoke spec.
+
+**2026-12-17 — Note:** Student asked the assistant to transfer the remaining helpers at once; continued coaching one slice at a time.
+
+## 2026-12-17 — Choosing the search E2E network strategy
+
+- **Did:** Reviewed the updated E2E scenarios and ran them headlessly.
+- **Options considered:** A mocked API or the real API for search; considered determinism and testing against the real service.
+- **Decision & justification:** Use the real API for search — the student chose not to mock it; their reason has not yet been provided.
+- **Concepts explained:** A real API makes this test dependent on network and service availability.
+- **TODO:** Clarify the student's reason and strengthen the search and pagination assertions.
