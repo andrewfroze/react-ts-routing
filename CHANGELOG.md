@@ -483,3 +483,11 @@
 - **Decision & justification:** Continue with RTL for component behavior, consistent with the previously chosen testing strategy.
 - **Concepts explained:** Role-based queries reflect an input's semantic type; TanStack Router links require a router provider; an explicit page URL keeps a card test focused on the catalog rather than the default-page redirect.
 - **TODO:** None; all 42 unit tests pass, and lint, targeted formatting, and build checks pass.
+
+## 2026-12-17 — Investigating slow tests
+
+- **Did:** Compared test runs on the mounted Windows filesystem and a temporary copy on the Linux filesystem.
+- **Options considered:** Investigate the integration test's wait, isolate the card, or compare filesystems; considered what the test covers and where startup time is spent. Reading: `docs/README.md` → Vitest and RTL.
+- **Decision & justification:** Compare filesystems — “I currently run in a Linux environment”.
+- **Concepts explained:** Linux processes can access files on a mounted Windows filesystem; Testing Library's async query timeout is separate from Vitest startup time.
+- **TODO:** Decide whether to use the Linux filesystem for development and verify repeated runs there.

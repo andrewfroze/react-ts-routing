@@ -43,7 +43,9 @@ it.each([
     });
     render(<RouterProvider router={router} />);
 
-    const pagination = within(await screen.findByRole('navigation', { name: 'Pagination' }));
+    const pagination = within(
+      await screen.findByRole('navigation', { name: 'Pagination' }, { timeout: 3000 }),
+    );
     const buttons = pagination.getAllByRole('button', { name: /^Page \d+$/u });
     expect(buttons.map((button) => Number(button.textContent))).toEqual(numbers);
     expect(pagination.getByRole('button', { name: `Page ${page}` })).toHaveAttribute(
