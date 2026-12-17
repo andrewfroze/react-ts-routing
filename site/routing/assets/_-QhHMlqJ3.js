@@ -1,1 +1,0 @@
-import{a as e,l as t}from"./index-DE8jTTq_.js";var n={notFound:`_notFound_10clm_1`,link:`_link_10clm_17`},r=t(),i=()=>(0,r.jsxs)(`div`,{className:n.notFound,children:[(0,r.jsxs)(`div`,{children:[(0,r.jsx)(`h2`,{children:`404`}),(0,r.jsx)(`h3`,{children:`Page Not Found`})]}),(0,r.jsx)(e,{to:`/`,search:{page:1,query:``},className:n.link,children:`Home`})]});export{i as component};

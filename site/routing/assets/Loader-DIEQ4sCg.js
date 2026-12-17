@@ -1,0 +1,1 @@
+import{l as e}from"./index-CRxBO2MF.js";var t={loading:`_loading_1pi8l_1`,spinner:`_spinner_1pi8l_8`,spin:`_spin_1pi8l_8`},n=e(),r=({message:e})=>(0,n.jsxs)(`output`,{className:t.loading,children:[(0,n.jsx)(`span`,{className:t.spinner,"aria-hidden":`true`}),e]});export{r as t};
