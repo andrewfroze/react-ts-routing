@@ -59,14 +59,14 @@ it.each([
     initialEntries: ['/character/42'],
     initialIndex: 0,
     finishEntranceFirst: false,
-    expectedSearch: { page: 1 },
+    expectedSearch: { page: 1, query: '' },
   },
   {
     previous: 'a previous character',
     initialEntries: ['/character/7', '/character/42'],
     initialIndex: 1,
     finishEntranceFirst: true,
-    expectedSearch: { page: 1 },
+    expectedSearch: { page: 1, query: '' },
   },
   {
     previous: 'an existing catalog search',

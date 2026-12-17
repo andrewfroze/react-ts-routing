@@ -50,6 +50,11 @@ export const Route = createFileRoute('/_catalog')({
       const hash = location.hash ? `#${location.hash}` : '';
       throw redirect({ href: `${location.pathname}?${search.toString()}${hash}`, replace: true });
     }
+    if (!search.has('query')) {
+      search.set('query', '');
+      const hash = location.hash ? `#${location.hash}` : '';
+      throw redirect({ href: `${location.pathname}?${search.toString()}${hash}`, replace: true });
+    }
   },
   loaderDeps: ({ search }) => ({ page: search.page, query: search.query ?? '' }),
   loader: ({ abortController, deps }) => ({
