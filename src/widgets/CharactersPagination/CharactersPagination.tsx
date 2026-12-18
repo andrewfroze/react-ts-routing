@@ -11,7 +11,11 @@ const goToPage = (nextPage: number, navigate: ReturnType<typeof useNavigate>) =>
   });
 };
 
-const CharactersPagination = ({ page, pages }: { page: number; pages: number }) => {
+const CharactersPagination = ({ page, pages }: { page?: number; pages: number }) => {
+  return <>{page !== undefined && <CharactersPaginationPanel page={page} pages={pages} />}</>;
+};
+
+const CharactersPaginationPanel = ({ page, pages }: { page: number; pages: number }) => {
   const navigate = useNavigate();
   const size = Math.min(WINDOW_SIZE, pages);
   const start = Math.max(1, Math.min(page - Math.floor(size / 2), pages - size + 1));

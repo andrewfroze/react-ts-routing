@@ -5,14 +5,14 @@ class NotFoundPage {
 
   constructor(private readonly page: Page) {}
 
-  private homeLink = () => this.page.getByRole('link', { name: /home/iu });
+  private homeButton = () => this.page.getByRole('button', { name: /home/iu });
 
   public async open() {
     await this.page.goto(`/react-ts-routing/routing${this.unknownRoute}`);
   }
 
   public async clickHome() {
-    await this.homeLink().click();
+    await this.homeButton().click();
   }
 
   public async shouldBeVisible() {
