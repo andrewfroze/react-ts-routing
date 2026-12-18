@@ -1,1 +1,0 @@
-import{l as e}from"./index-DHm6ErGL.js";var t=e(),n=()=>t.jsx(`h2`,{role:`alert`,children:`Invalid catalog URL.`});export{n as errorComponent};
