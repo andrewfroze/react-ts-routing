@@ -13,6 +13,19 @@ export const mockCharacterByIdApi: Character = {
   episode: [],
 };
 
+export const mockCharacterSearchApi: Character = {
+  id: '1',
+  name: 'Character search',
+  status: 'Alive',
+  image: 'https://via.placeholder.com/1?text=Search',
+  species: 'Human',
+  type: 'Unknown',
+  gender: 'Male',
+  origin: null,
+  location: null,
+  episode: [],
+};
+
 export const mockCharactersPage1: Character[] = [
   mockCharacterByIdApi,
   {
@@ -74,6 +87,15 @@ export const mockCharactersResponsePage2: CharactersResponse = {
     prev: 1,
   },
   results: mockCharactersPage2,
+};
+export const mockCharactersResponseSearch: CharactersResponse = {
+  info: {
+    count: 1,
+    pages: 1,
+    next: null,
+    prev: null,
+  },
+  results: [mockCharacterSearchApi],
 };
 
 export const mockCharactersResponsePageUnknown: CharactersResponse = {

@@ -4,6 +4,7 @@ import {
   mockCharactersResponsePage1,
   mockCharactersResponsePage2,
   mockCharactersResponsePageUnknown,
+  mockCharactersResponseSearch,
 } from './mockData';
 
 export const mockCharactersApi = (page: Page) => {
@@ -17,7 +18,13 @@ const handler = async (route: Route) => {
     variables: { page?: number; name?: string; id?: string };
   } = route.request().postDataJSON();
   if (requestDataJson.query.includes('GetCharacters')) {
-    if (requestDataJson.variables.page === 1) {
+    if (requestDataJson.variables.name === 'mockSearch') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ data: { characters: mockCharactersResponseSearch } }),
+      });
+    } else if (requestDataJson.variables.page === 1) {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',

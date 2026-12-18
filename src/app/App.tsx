@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet } from '@tanstack/react-router';
 import { ThemeProvider } from '@/features/theme/ThemeProvider';
 import Header from '@/shared/ui/Header/Header';
 

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { mockCharactersApi } from './heplers/mockApi';
 import homePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
+import { mockCharacterSearchApi } from './heplers/mockData';
 
 // Smoke test — proves the Playwright setup works end-to-end against the built app.
 // Replace / expand with real user-journey specs as you build the app (see TASK.md, Feature 9):
@@ -50,8 +51,9 @@ test('user can open character details', async ({ page }) => {
 });
 
 test('user can search for a character', async ({ page }) => {
-  const query = 'Rick Sanchez';
+  const query = 'mockSearch';
   const home = new homePage(page);
+  mockCharactersApi(page);
 
   await home.open();
 
@@ -60,10 +62,7 @@ test('user can search for a character', async ({ page }) => {
 
   const searchCharacters = await home.catalog.getCharactersNames();
 
-  expect(searchCharacters.length).toBeGreaterThan(0);
-  for (const name of searchCharacters) {
-    expect(name).toContain(query);
-  }
+  expect(searchCharacters).toEqual([mockCharacterSearchApi.name]);
 });
 
 test('user sees 404 page for unknown route', async ({ page }) => {

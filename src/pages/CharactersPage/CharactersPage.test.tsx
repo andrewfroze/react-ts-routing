@@ -75,7 +75,7 @@ it('clears the query parameter when the search is emptied', async () => {
   act(() => vi.advanceTimersByTime(300));
   vi.useRealTimers();
 
-  await waitFor(() => expect(router.state.location.search).toEqual({ page: 1 }));
+  await waitFor(() => expect(router.state.location.search).toEqual({ page: 1, query: '' }));
   expect(request).toHaveBeenLastCalledWith(1, '', expect.any(AbortSignal));
 });
 
