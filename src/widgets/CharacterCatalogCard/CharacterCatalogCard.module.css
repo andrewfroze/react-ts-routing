@@ -1,6 +1,8 @@
 .catalogCardLink {
   border-radius: 12px;
   box-shadow: var(--box-shadow);
+  max-height: 250px;
+  max-width: 400px;
   transition:
     box-shadow var(--transition-duration),
     transform var(--transition-duration);
