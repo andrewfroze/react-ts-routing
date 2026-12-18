@@ -40,7 +40,7 @@ function validateCatalogSearch(search: Record<string, unknown>) {
 export const Route = createFileRoute('/_catalog')({
   component: CatalogLayout,
   errorComponent: ({ error }) => (
-    <p role="alert">{error instanceof Error ? error.message : 'Invalid catalog URL.'}</p>
+    <h2 role="alert">{error instanceof Error ? error.message : 'Invalid catalog URL.'}</h2>
   ),
   validateSearch: validateCatalogSearch,
   beforeLoad: ({ location }) => {
