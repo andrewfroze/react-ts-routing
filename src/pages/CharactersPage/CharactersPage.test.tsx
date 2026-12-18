@@ -251,9 +251,7 @@ it.each(['0', 'abc'])('shows an error for invalid page %s', async (page) => {
   });
   render(<RouterProvider router={router} />);
 
-  expect(await screen.findByRole('alert')).toHaveTextContent(
-    'Page must be a positive whole number.',
-  );
+  expect(await screen.findByRole('alert')).toHaveTextContent('Invalid catalog URL.');
   expect(request).not.toHaveBeenCalled();
 });
 
