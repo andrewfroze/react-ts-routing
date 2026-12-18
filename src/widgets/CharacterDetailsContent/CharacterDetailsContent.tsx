@@ -37,7 +37,7 @@ const CharacterDetailsContent = ({ id }: { id: string }) => {
     return <Loader message="Loading character..." />;
   }
   if (state.status === 'error') {
-    return <p role="alert">Failed to load character details.</p>;
+    return <h2 role="alert">Failed to load character details.</h2>;
   }
 
   const { character } = state;
