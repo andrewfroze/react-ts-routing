@@ -25,9 +25,9 @@ afterEach(() => {
 
 it.each([
   { page: 1, total: 2, numbers: [1, 2], gaps: 0 },
-  { page: 1, total: 42, numbers: [1, 2, 3, 4, 5, 42], gaps: 1 },
-  { page: 20, total: 42, numbers: [1, 18, 19, 20, 21, 22, 42], gaps: 2 },
-  { page: 42, total: 42, numbers: [1, 38, 39, 40, 41, 42], gaps: 1 },
+  { page: 1, total: 42, numbers: [1, 2, 3, 42], gaps: 1 },
+  { page: 20, total: 42, numbers: [1, 19, 20, 21, 42], gaps: 2 },
+  { page: 42, total: 42, numbers: [1, 40, 41, 42], gaps: 1 },
 ])(
   'shows the correct page window for page $page of $total',
   async ({ page, total, numbers, gaps }) => {
