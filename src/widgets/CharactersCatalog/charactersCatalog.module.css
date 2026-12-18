@@ -15,25 +15,25 @@
   text-decoration: none;
 }
 
-@media (min-width: 846px) {
+@container catalog (min-width: 846px) {
   .catalog {
     grid-template-columns: repeat(2, 400px);
   }
 }
 
-@media (min-width: 1250px) {
+@container catalog (min-width: 1250px) {
   .catalog {
     grid-template-columns: repeat(3, 400px);
   }
 }
 
-@media (min-width: 1670px) {
+@container catalog (min-width: 1670px) {
   .catalog {
     grid-template-columns: repeat(4, 400px);
   }
 }
 
-@media (min-width: 2100px) {
+@container catalog (min-width: 2100px) {
   .catalog {
     grid-template-columns: repeat(5, 400px);
   }
