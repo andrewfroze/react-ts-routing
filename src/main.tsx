@@ -13,10 +13,9 @@
  * Integrity is checked by scripts/verify-harness.mjs (pre-commit, pre-push, CI).
  * ===================== /AI-COACH-RULES =====================
  */
+import App from '@/app/App';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { RouterProvider } from '@tanstack/react-router';
-import router from '@/app/routing/Router';
 
 import '@/shared/styles';
 
@@ -27,6 +26,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <App />
   </StrictMode>,
 );

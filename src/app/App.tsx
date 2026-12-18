@@ -1,6 +1,5 @@
-import { Outlet } from '@tanstack/react-router';
-import { ThemeProvider } from '@/features/theme/ThemeProvider';
-import Header from '@/shared/ui/Header/Header';
+import { RouterProvider } from '@tanstack/react-router';
+import router from '@/app/routing/Router';
 
 /**
  * Placeholder starting point.
@@ -11,12 +10,7 @@ import Header from '@/shared/ui/Header/Header';
  * you go, and record each decision in CHANGELOG.md.
  */
 function App() {
-  return (
-    <ThemeProvider>
-      <Header />
-      <Outlet />
-    </ThemeProvider>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
