@@ -27,3 +27,9 @@
   align-self: stretch;
   object-fit: cover;
 }
+
+.activeCatalogCardLink {
+  pointer-events: none;
+
+  filter: grayscale(100%);
+}
