@@ -19,3 +19,12 @@
   grid-column: 3;
   justify-self: end;
 }
+
+.activeAbout {
+  display: none;
+}
+
+.activeTitle {
+  pointer-events: none;
+  cursor: default;
+}
