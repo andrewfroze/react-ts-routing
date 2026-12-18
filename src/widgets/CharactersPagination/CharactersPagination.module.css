@@ -4,7 +4,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 16px;
+  padding: 16px 0;
+  width: 100%;
 }
 
 .pagination button {

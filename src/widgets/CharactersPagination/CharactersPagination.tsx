@@ -2,7 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 
 import styles from './CharactersPagination.module.css';
 
-const WINDOW_SIZE = 5;
+const WINDOW_SIZE = 3;
 
 const goToPage = (nextPage: number, navigate: ReturnType<typeof useNavigate>) => {
   void navigate({
