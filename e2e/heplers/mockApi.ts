@@ -7,8 +7,8 @@ import {
   mockCharactersResponseSearch,
 } from './mockData';
 
-export const mockCharactersApi = (page: Page) => {
-  page.route('https://rickandmortyapi.com/graphql', handler);
+export const mockCharactersApi = async (page: Page) => {
+  await page.route('https://rickandmortyapi.com/graphql', handler);
   page.waitForRequest('https://rickandmortyapi.com/graphql');
 };
 

@@ -9,7 +9,7 @@ import { mockCharacterSearchApi } from './heplers/mockData';
 // paginate the list, open and close a detail view, search, and hit a 404.
 test('app loads and shows the characters catalog', async ({ page }) => {
   const home = new homePage(page);
-  mockCharactersApi(page);
+  await mockCharactersApi(page);
 
   await home.open();
   await home.catalog.catalogShouldBeLoaded();
@@ -17,7 +17,7 @@ test('app loads and shows the characters catalog', async ({ page }) => {
 
 test('user can paginate the list', async ({ page }) => {
   const home = new homePage(page);
-  mockCharactersApi(page);
+  await mockCharactersApi(page);
 
   await home.open();
 
@@ -37,7 +37,7 @@ test('user can paginate the list', async ({ page }) => {
 test('user can open character details', async ({ page }) => {
   const testCharacterName = 'Character 1';
   const home = new homePage(page);
-  mockCharactersApi(page);
+  await mockCharactersApi(page);
 
   await home.open();
 
@@ -53,7 +53,7 @@ test('user can open character details', async ({ page }) => {
 test('user can search for a character', async ({ page }) => {
   const query = 'mockSearch';
   const home = new homePage(page);
-  mockCharactersApi(page);
+  await mockCharactersApi(page);
 
   await home.open();
 
@@ -68,7 +68,7 @@ test('user can search for a character', async ({ page }) => {
 test('user sees 404 page for unknown route', async ({ page }) => {
   const notFoundPage = new NotFoundPage(page);
   const home = new homePage(page);
-  mockCharactersApi(page);
+  await mockCharactersApi(page);
 
   await notFoundPage.open();
 
