@@ -8,7 +8,7 @@ const Header = () => {
       <Link to="/about" activeProps={{ className: styles.activeAbout }}>
         <h2>About</h2>
       </Link>
-      <Link className={styles.headerTitle} to="/$" activeProps={{ className: styles.activeTitle }}>
+      <Link className={styles.headerTitle} to="/" activeProps={{ className: styles.activeTitle }}>
         <h1>Rick & Morty</h1>
       </Link>
       <div className={styles.controls}>
