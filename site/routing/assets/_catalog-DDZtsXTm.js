@@ -1,0 +1,1 @@
+import{l as e}from"./index-CDt5fndg.js";var t=e(),n=({error:e})=>t.jsx(`h2`,{role:`alert`,children:e instanceof Error?e.message:`Invalid catalog URL.`});export{n as errorComponent};
