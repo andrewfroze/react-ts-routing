@@ -1,0 +1,1 @@
+import{l as e}from"./index-C39faCHr.js";var t=e(),n=()=>t.jsx(`h2`,{role:`alert`,children:`Invalid catalog URL.`});export{n as errorComponent};
