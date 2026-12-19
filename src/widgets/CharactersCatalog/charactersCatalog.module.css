@@ -1,0 +1,40 @@
+.catalog {
+  display: grid;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px;
+  width: 100%;
+  height: fit-content;
+  grid-template-columns: repeat(1, minmax(0, 400px));
+}
+
+.catalog > a {
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+@container catalog (min-width: 846px) {
+  .catalog {
+    grid-template-columns: repeat(2, 400px);
+  }
+}
+
+@container catalog (min-width: 1250px) {
+  .catalog {
+    grid-template-columns: repeat(3, 400px);
+  }
+}
+
+@container catalog (min-width: 1670px) {
+  .catalog {
+    grid-template-columns: repeat(4, 400px);
+  }
+}
+
+@container catalog (min-width: 2100px) {
+  .catalog {
+    grid-template-columns: repeat(5, 400px);
+  }
+}

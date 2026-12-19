@@ -1,0 +1,17 @@
+.characterInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+.characterInfo h3,
+.characterInfo p {
+  margin: 0;
+}
+
+.label {
+  font-weight: 600;
+}

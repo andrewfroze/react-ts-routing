@@ -1,0 +1,26 @@
+.section {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.section h3,
+.section p {
+  margin: 0 0 8px;
+}
+
+.section summary {
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.section summary h3 {
+  display: inline;
+}
+
+.episodes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

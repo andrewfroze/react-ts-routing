@@ -1,0 +1,8 @@
+.authorCard {
+  height: fit-content;
+  width: fit-content;
+  max-width: 100%;
+  padding: 16px;
+
+  font-size: clamp(14px, 3vw, 25px);
+}

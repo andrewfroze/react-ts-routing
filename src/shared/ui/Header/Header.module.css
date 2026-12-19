@@ -1,0 +1,34 @@
+.header {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr);
+  align-items: center;
+  padding-inline: 16px;
+  padding-top: 8px;
+}
+
+.header .headerTitle {
+  grid-column: 2;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.header a {
+  width: fit-content;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  grid-column: 3;
+  justify-self: end;
+}
+
+.activeAbout {
+  display: none;
+}
+
+.activeTitle {
+  pointer-events: none;
+  cursor: default;
+}

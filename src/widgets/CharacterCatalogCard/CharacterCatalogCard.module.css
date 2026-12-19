@@ -1,0 +1,37 @@
+.catalogCardLink {
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
+  max-height: 250px;
+  max-width: 400px;
+  transition:
+    box-shadow var(--transition-duration),
+    transform var(--transition-duration);
+}
+
+.catalogCard {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.catalogCardLink:hover {
+  transform: translateY(-10px);
+}
+
+.catalogCard img {
+  width: 40%;
+  min-width: 0;
+  align-self: stretch;
+  object-fit: cover;
+}
+
+.activeCatalogCardLink {
+  pointer-events: none;
+
+  filter: grayscale(100%);
+}
