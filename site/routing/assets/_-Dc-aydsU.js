@@ -1,0 +1,1 @@
+import{a as e,l as t}from"./index-62t8iZ3T.js";var n={notFound:`_notFound_10clm_1`,link:`_link_10clm_17`},r=t(),i=()=>r.jsxs(`div`,{className:n.notFound,children:[r.jsxs(`div`,{children:[r.jsx(`h2`,{children:`404`}),r.jsx(`h3`,{children:`Page Not Found`})]}),r.jsx(e,{to:`/`,search:{page:1,query:``},replace:!0,className:n.link,children:`Home`})]});export{i as component};
