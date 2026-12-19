@@ -18,8 +18,15 @@ body {
   justify-content: center;
   align-items: start;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: 'Inter', sans-serif;
   overflow-y: auto;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 :where(h1, h2, h3, h4, h5, h6) {

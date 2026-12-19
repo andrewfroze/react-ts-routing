@@ -13,9 +13,19 @@ a {
   color: inherit;
 }
 
-body,
-:where(blockquote, figure):where([class]) {
+html {
+  overflow-x: clip;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
+}
+
+body {
+  background-color: var(--color-background);
 }
 
 :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl):where([class]) {

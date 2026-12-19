@@ -12,6 +12,10 @@
   font-size: 1.5rem;
 }
 
+.header a {
+  width: fit-content;
+}
+
 .controls {
   display: flex;
   gap: 8px;

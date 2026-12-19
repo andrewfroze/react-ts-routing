@@ -525,3 +525,11 @@
 - **Decision & justification:** Use the real API for search — the student chose not to mock it; their reason has not yet been provided.
 - **Concepts explained:** A real API makes this test dependent on network and service availability.
 - **TODO:** Clarify the student's reason and strengthen the search and pagination assertions.
+
+## 2026-12-19 — Softening the light palette
+
+- **Did:** Chose a more muted light palette while retaining green and turquoise accents.
+- **Options considered:** Adjust only background/surface, soften those alongside bright text and borders, or move to a muted palette with green-turquoise accents; compared eye comfort and preserving the existing style. Reading: `src/shared/styles/variables.css`.
+- **Decision & justification:** Muted light palette with green-turquoise accents — “чтобы не так глаза выедала, но сохрани стилистику”.
+- **Concepts explained:** Theme-specific CSS variables let existing components inherit palette changes consistently.
+- **TODO:** None.

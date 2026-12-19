@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 16px;
   height: 100%;
   width: 100%;
@@ -39,6 +39,10 @@
   border-top: 5px solid var(--color-border);
   border-bottom: 5px solid var(--color-border);
   border-radius: var(--border-radius) 0 0 var(--border-radius);
+
+  h2 {
+    text-align: center;
+  }
 
   img {
     border: 3px solid var(--color-border);
